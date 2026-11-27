@@ -130,9 +130,22 @@ def test_snapshot_failure_is_recorded_and_does_not_trade(tmp_path):
 
 
 def test_engine_state_is_json_serialisable(tmp_path):
+    from basis.dashboard import apply_patch, build_state
+
     snap = fixture_snapshot()
     engine, store = build(tmp_path, snap)
     engine.run_once()
     payload = json.dumps(engine.state())
     assert "equity_usd" in payload
+
+    # the dashboard reads this shape directly
+    state = build_state(engine, store, now=snap.ts)
+    for key in ("limits", "risk", "broker", "last_cycle", "history", "decisions", "events",
+                "equity", "meta"):
+        assert key in state
+    assert state["meta"]["chain_id"] == 177 and state["meta"]["mode"] == "paper"
+    assert state["history"]["BTC"]
+    apply_patch(engine, {"max_trade_usd": 45, "allowed_assets": ["ETH"], "_reset_halt": True})
+    assert engine.settings.max_trade_usd == 45
+    assert engine.settings.allowed_assets == ["ETH"]
     store.close()

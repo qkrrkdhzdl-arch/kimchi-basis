@@ -19,9 +19,9 @@ from .engine import Engine
 from .store import Store
 
 
-def build_state(engine: Engine, store: Store) -> dict:
+def build_state(engine: Engine, store: Store, now: float | None = None) -> dict:
     state = engine.state()
-    now = time.time()
+    now = now if now is not None else time.time()
     history: dict[str, list] = {}
     for row in store.observations_since(now - 3600):
         history.setdefault(row["symbol"], []).append({
