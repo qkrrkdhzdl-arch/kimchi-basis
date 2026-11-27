@@ -1,0 +1,25 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "kimchi-basis"
+version = "0.1.0"
+description = "Paper-trading basis agent between Korean KRW books and HSKSwap on HSK Chain"
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+dependencies = []
+
+[project.optional-dependencies]
+contracts = ["web3", "eth-tester", "py-evm", "py-solc-x"]
+test = ["pytest"]
+
+[project.scripts]
+kimchi-basis = "basis.cli:main"
+
+[tool.setuptools]
+packages = ["basis", "basis.venues"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests", "contracts/tests"]
