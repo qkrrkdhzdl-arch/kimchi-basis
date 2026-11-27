@@ -83,6 +83,17 @@ pool on HSK Chain fills 43.7 bps worse than its mid, and the round trip costs ab
 same gap is negative. The agent therefore re-quotes at the size it decided to trade
 instead of cost-accounting the size it happened to probe.
 
+### A recorded session
+
+![recorded session](docs/figures/session-2026-11-28.png)
+
+29 cycles recorded live on 2026-11-28 between 02:45 and 02:52 KST. The gross basis ran
+between 29 and 67 bps while the net after cost stayed between -31 and +6 bps, so the agent
+refused all 29 entries and wrote down the number that stopped each one. At 02:06 the same
+day, with the gross at 115 bps, the same code bought at a net of 65.6 bps. A visible premium
+and a tradeable premium are different numbers, and most of the time the difference is the
+whole gap.
+
 ## 5. One cycle, step by step
 
 ```
@@ -186,7 +197,8 @@ the cost model, position sizing ceilings, every risk guard, broker accounting an
 engine decisions against a recorded live snapshot (BUY, HOLD, stale quote, kill switch,
 snapshot failure), the chat parser in English and Korean, SQLite persistence, and the
 oracle contract on an in-memory EVM (publisher allowlist, stale rejection, range checks,
-pause, ring buffer order).
+pause, ring buffer order). CI runs the agent suite on Python 3.11 and 3.12 and the contract
+suite on a separate job.
 
 The engine tests read `fixtures/snapshot.json`, a real observation recorded at block
 30,725,976. Nothing in the suite needs the network.
